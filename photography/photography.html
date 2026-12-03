@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Samurai - Photography</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="phototheme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📷</text></svg>">
+</head>
+<body class="photo-theme">
+  <header class="photo-site-header">
+    <a class="photo-home-link" href="../index.html">
+      <span class="name-default">Samurai</span>
+      <span class="name-hover" aria-hidden="true">Take me back home</span>
+    </a>
+  </header>
+
+  <main class="photography-home">
+    <section class="collaborators" aria-labelledby="collaborators-heading">
+      <h2 id="collaborators-heading">Working with / Worked with</h2>
+      <div class="collaborator-carousel">
+        <button class="collaborator-arrow" type="button" data-collaborator-prev aria-label="Previous collaborator">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+        <ul class="collaborator-list" data-collaborator-list>
+          <li class="collaborator collaborator-placeholder" aria-label="Portfolio placeholder">
+            <span class="collaborator-name">More work</span>
+            <div class="collaborator-details">
+              <p class="collaborator-roles">Placeholder</p>
+            </div>
+          </li>
+          <li class="collaborator">
+            <span class="collaborator-name">Epic Church</span>
+            <div class="collaborator-details">
+              <div class="collaborator-socials" aria-label="Epic Church social media">
+                <a href="https://www.instagram.com/epicbaltimore/" target="_blank" rel="noopener noreferrer" aria-label="Epic Church on Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle class="icon-dot" cx="18" cy="6" r="1"></circle>
+                  </svg>
+                  <span class="visually-hidden">Instagram</span>
+                </a>
+                <a href="https://www.youtube.com/@epicchurchbaltimore" target="_blank" rel="noopener noreferrer" aria-label="Epic Church on YouTube">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M22 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.5a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.5a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12Z"></path>
+                    <path class="icon-play" d="m10 15 5-3-5-3z"></path>
+                  </svg>
+                  <span class="visually-hidden">YouTube</span>
+                </a>
+              </div>
+              <p class="collaborator-roles">Photography</p>
+            </div>
+          </li>
+          <li class="collaborator collaborator-placeholder" aria-label="Portfolio placeholder">
+            <span class="collaborator-name">More work</span>
+            <div class="collaborator-details">
+              <p class="collaborator-roles">Placeholder</p>
+            </div>
+          </li>
+        </ul>
+        <button class="collaborator-arrow" type="button" data-collaborator-next aria-label="Next collaborator">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="public-gallery" aria-labelledby="public-gallery-heading">
+      <div class="public-gallery-heading">
+        <h2 id="public-gallery-heading">Public Gallery</h2>
+      </div>
+      <div class="public-photo-grid">
+        <div class="public-photo-tile">
+            <img
+              src="epic-church/albums/12-02-26-practice/epic-church-practice-preview.jpg"
+              alt="Epic Church practice photo">
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const collaboratorList = document.querySelector('[data-collaborator-list]');
+    const collaborators = Array.from(collaboratorList.querySelectorAll('.collaborator'));
+    const previousCollaborator = document.querySelector('[data-collaborator-prev]');
+    const nextCollaborator = document.querySelector('[data-collaborator-next]');
+    let activeCollaborator = 1;
+    let scrollUpdateScheduled = false;
+
+    function updateCollaboratorArrows() {
+      previousCollaborator.disabled = activeCollaborator === 0;
+      nextCollaborator.disabled = activeCollaborator === collaborators.length - 1;
+    }
+
+    function scrollCollaborators(direction) {
+      const nextIndex = Math.max(0, Math.min(collaborators.length - 1, activeCollaborator + direction));
+      const card = collaborators[nextIndex];
+      const cardBounds = card.getBoundingClientRect();
+      const cardCenter = cardBounds.left + cardBounds.width / 2;
+      const listCenter = collaboratorList.getBoundingClientRect().left + collaboratorList.clientWidth / 2;
+      collaboratorList.scrollTo({
+        left: collaboratorList.scrollLeft + cardCenter - listCenter,
+        behavior: 'smooth'
+      });
+    }
+
+    function updateActiveCollaborator() {
+      scrollUpdateScheduled = false;
+      const listBounds = collaboratorList.getBoundingClientRect();
+      const listCenter = listBounds.left + listBounds.width / 2;
+      activeCollaborator = collaborators.reduce((nearestIndex, card, index) => {
+        const cardBounds = card.getBoundingClientRect();
+        const nearestBounds = collaborators[nearestIndex].getBoundingClientRect();
+        const cardCenter = cardBounds.left + cardBounds.width / 2;
+        const nearestCenter = nearestBounds.left + nearestBounds.width / 2;
+        return Math.abs(cardCenter - listCenter) < Math.abs(nearestCenter - listCenter) ? index : nearestIndex;
+      }, 0);
+
+      collaborators.forEach((card, index) => {
+        card.classList.toggle('is-active', index === activeCollaborator);
+      });
+      updateCollaboratorArrows();
+    }
+
+    function scheduleActiveCollaboratorUpdate() {
+      if (!scrollUpdateScheduled) {
+        scrollUpdateScheduled = true;
+        window.requestAnimationFrame(updateActiveCollaborator);
+      }
+    }
+
+    previousCollaborator.addEventListener('click', () => scrollCollaborators(-1));
+    nextCollaborator.addEventListener('click', () => scrollCollaborators(1));
+    collaboratorList.addEventListener('scroll', scheduleActiveCollaboratorUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+      scrollCollaborators(0);
+      scheduleActiveCollaboratorUpdate();
+    });
+
+    document.querySelectorAll('.collaborator').forEach((collaborator) => {
+      collaborator.addEventListener('pointerenter', () => {
+        collaborator.classList.add('is-socials-open');
+      });
+
+      collaborator.addEventListener('pointerleave', () => {
+        if (!collaborator.matches(':focus-within')) {
+          collaborator.classList.remove('is-socials-open');
+        }
+      });
+
+      collaborator.addEventListener('focusin', () => {
+        collaborator.classList.add('is-socials-open');
+      });
+
+      collaborator.addEventListener('focusout', () => {
+        if (!collaborator.matches(':hover')) {
+          collaborator.classList.remove('is-socials-open');
+        }
+      });
+    });
+
+    collaborators[activeCollaborator].classList.add('is-active');
+    scrollCollaborators(0);
+    updateCollaboratorArrows();
+  </script>
+</body>
+</html>
